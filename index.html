@@ -8,20 +8,6 @@
 <meta name="description" content="You’re invited to the holy matrimony of Alen and Haritha, Monday 25 January 2027, Thiruvalla.">
 <meta property="og:title" content="Alen & Haritha · 20 & 25 January 2027">
 <meta property="og:description" content="Monday, 25 January 2027 · Thiruvalla. Tap to open your invitation.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Alen &amp; Haritha · 20 &amp; 25 January 2027">
-<meta property="og:description" content="Monday, 25 January 2027 · Thiruvalla. Tap to open your invitation.">
-<meta property="og:url" content="https://YOUR-DOMAIN/">
-<meta property="og:image" content="https://YOUR-DOMAIN/preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Alen &amp; Haritha, 20 &amp; 25 January 2027. Pick Team Alen or Team Haritha to open your invitation.">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Alen &amp; Haritha · 20 &amp; 25 January 2027">
-<meta name="twitter:description" content="Monday, 25 January 2027 · Thiruvalla. Tap to open your invitation.">
-<meta name="twitter:image" content="https://YOUR-DOMAIN/preview.jpg"> 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -693,8 +679,8 @@ body{background:
   <!-- engagement -->
   <section class="surprise" id="s-engage" aria-labelledby="h-engage">
     <span class="tag">Surprise</span>
-    <h2 class="foil" id="h-engage">First, the Engagement</h2>
-    <p class="how">Open the little box</p>
+    <h2 class="foil" id="h-engage">First, the rings</h2>
+    <p class="how">Open the little ring box</p>
     <button class="ringbox" id="ringBox" aria-expanded="false" aria-controls="engageIn" aria-label="Open the ring box">
       <span class="rb-lid" aria-hidden="true"></span>
       <span class="ring" aria-hidden="true"></span>
@@ -919,7 +905,7 @@ body{background:
   <section class="surprise" id="s-gift" aria-labelledby="h-gift">
     <span class="tag">Surprise</span>
     <h2 class="foil" id="h-gift">Send a little love</h2>
-    <p class="how">Click the box</p>
+    <p class="how">There’s something in the box for you</p>
     <button class="gift" id="gift" aria-expanded="false" aria-controls="giftIn" aria-label="Open the gift box">
       <span class="lid" aria-hidden="true"><span class="bow"></span></span>
       <span class="box" aria-hidden="true"></span>
@@ -988,15 +974,15 @@ const EVENT = {
    and, only if it still can't fit, breaks between phrases — never mid-name. */
 const HARITHA = {
   first: "Haritha",
-  name: ["Haritha M Anna"],
-  parents: [["Dr. Goldy M George"], ["& Mrs. Durga Jha"]],
-  childOf: [["D/o. Dr. Goldy M George"], ["and Mrs. Durga Jha"]],
+  name: ["Haritha", "Mundakkalparambil Anna"],
+  parents: [["Dr. Goldy Mundakkalparambil George"], ["& Mrs. Mercy"]],
+  childOf: [["D/o. Dr. Goldy Mundakkalparambil George"], ["and Mrs. Mercy"]],
   address: [["Mundakalparambil, Urumbini,", "Kochukoickal P.O."], ["Seethathodu, Pathanamthitta Dist.,", "Kerala - 689667"]],
   family: "Mundakalparambil"
 };
 const ALEN = {
   first: "Alen",
-  name: ["Alen C Mathew"],
+  name: ["Alen", "Chovoor Mathew"],
   parents: [["Mr. Mathews Chacko"], ["& Mrs. Sibi Varghese"]],
   childOf: [["S/o. Mr. Mathews Chacko"], ["and Mrs. Sibi Varghese"]],
   address: [["Chovoor House,", "Kuttappuzha, Thiruvalla"], ["Pathanamthitta Dist.,", "Kerala - 689103"]],
@@ -1005,9 +991,9 @@ const ALEN = {
 const SIDES = {
   bride: {
     child: HARITHA, partner: ALEN, role: "daughter", team: "Team Haritha", whose: "bride’s",
-    sharing: "Merin" "Rubin" "Hemlatha (Seema)",
+    sharing: "Hemlatha (Seema)",
     phones: ["9893277910", "9207937393"],
-    payPhones: ["9207937393"],  // PhonePe numbers shown in the gift box
+    payPhones: ["9893277910", "9207937393"],  // PhonePe numbers shown in the gift box
     upiId: "",                                 // optional, e.g. "9893277910@ybl"
     performTo: "9893277910",                   // WhatsApp number that receives performance entries
     rsvpTo: "9893277910"                       // WhatsApp number that receives RSVPs
@@ -1125,7 +1111,7 @@ function render(key, team){
   // gift
   const list = $("payList"); list.textContent = "";
   if (S.payPhones.length || S.upiId) {
-    $("giftNote").textContent = `Your presence and prayers are the best gift. If you’d like to send a little something from afar:`;
+    $("giftNote").textContent = `Your presence and prayers are the best gift. If you’d like to send a little something from afar, the ${S.giftWhose || S.whose} family is on PhonePe:`;
     $("h-gift").textContent = "Send a little love"; $("menuGift").textContent = "Virtual gifts";
     S.payPhones.forEach(n => {
       const row = document.createElement("div"); row.className = "pay-row";
